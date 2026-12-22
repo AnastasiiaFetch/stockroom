@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockroom</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Stockroom</h1>
+  <section class="panel" aria-labelledby="add-item">
+    <h2 id="add-item">Add an inventory item</h2>
+    <form id="item-form">
+      <div class="fields">
+        <label>Item name <input name="name" required maxlength="80"></label>
+        <label>SKU <input name="sku" required maxlength="30"></label>
+        <label>Opening stock <input name="quantity" type="number" min="0" max="99999" value="0" required></label>
+        <label>Reorder point <input name="reorder" type="number" min="0" max="99999" value="0" required></label>
+      </div>
+      <p class="message" id="message" role="status"></p>
+      <button type="submit">Add item</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="inventory">
+    <div class="toolbar">
+      <h2 id="inventory">Inventory</h2>
+      <label>Search inventory <input id="search" type="search" placeholder="Name or SKU"></label>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">SKU</th><th scope="col">On hand</th><th scope="col">Reorder point</th><th scope="col">Adjust stock</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <p id="empty" role="status" hidden></p>
+  </section>
+</main>
+</body>
+</html>
