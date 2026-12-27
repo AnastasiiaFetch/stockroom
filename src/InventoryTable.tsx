@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-import { searchInventory, STOCK_LIMIT, type Item } from './inventory.ts';
+import {
+  searchInventory,
+  STOCK_LIMIT,
+  totalInventoryUnits,
+  type Item,
+} from './inventory.ts';
 
 type InventoryTableProps = {
   items: Item[];
@@ -11,6 +16,7 @@ export const InventoryTable = ({ items, onAdjust }: InventoryTableProps) => {
   const [search, setSearch] = useState('');
 
   const visible = searchInventory(items, search);
+  const totalUnits = totalInventoryUnits(visible);
   const empty = search.trim()
     ? 'No matching inventory items.'
     : 'Add an item to start tracking stock.';
@@ -19,7 +25,8 @@ export const InventoryTable = ({ items, onAdjust }: InventoryTableProps) => {
     <section aria-labelledby="inventory">
       <div className="toolbar">
         <h2 id="inventory">
-          Inventory <span>{visible.length}</span>
+          Inventory <span>{visible.length} items</span>{' '}
+          <span>{totalUnits} units</span>
         </h2>
         <input
           aria-label="Search inventory"
