@@ -42,3 +42,6 @@ export const searchInventory = (items: readonly Item[], search: string) => {
     .filter(({ name, sku }) => (name + ' ' + sku).toLowerCase().includes(query))
     .sort((a, b) => a.name.localeCompare(b.name));
 };
+
+export const needsReorder = (items: readonly Item[]) =>
+  items.filter(({ quantity, reorder }) => quantity <= reorder);

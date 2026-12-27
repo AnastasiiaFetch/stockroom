@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-import { searchInventory, STOCK_LIMIT, type Item } from './inventory.ts';
+import {
+  needsReorder,
+  searchInventory,
+  STOCK_LIMIT,
+  type Item,
+} from './inventory.ts';
 
 type InventoryTableProps = {
   items: Item[];
@@ -9,11 +14,17 @@ type InventoryTableProps = {
 
 export const InventoryTable = ({ items, onAdjust }: InventoryTableProps) => {
   const [search, setSearch] = useState('');
+  const [needsReorderOnly, setNeedsReorderOnly] = useState(false);
 
-  const visible = searchInventory(items, search);
-  const empty = search.trim()
-    ? 'No matching inventory items.'
-    : 'Add an item to start tracking stock.';
+  const searched = searchInventory(items, search);
+  const visible = needsReorderOnly ? needsReorder(searched) : searched;
+  const empty = needsReorderOnly
+    ? search.trim()
+      ? 'No matching inventory items need reordering.'
+      : 'No inventory items need reordering.'
+    : search.trim()
+      ? 'No matching inventory items.'
+      : 'Add an item to start tracking stock.';
 
   return (
     <section aria-labelledby="inventory">
@@ -21,13 +32,24 @@ export const InventoryTable = ({ items, onAdjust }: InventoryTableProps) => {
         <h2 id="inventory">
           Inventory <span>{visible.length}</span>
         </h2>
-        <input
-          aria-label="Search inventory"
-          type="search"
-          placeholder="Name or SKU"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+        <div className="filters">
+          <input
+            aria-label="Search inventory"
+            type="search"
+            placeholder="Name or SKU"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <label className="checkbox">
+            <input
+              aria-label="Needs reorder"
+              type="checkbox"
+              checked={needsReorderOnly}
+              onChange={(event) => setNeedsReorderOnly(event.target.checked)}
+            />
+            Needs reorder
+          </label>
+        </div>
       </div>
       <div className="scroll">
         <table aria-labelledby="inventory">
